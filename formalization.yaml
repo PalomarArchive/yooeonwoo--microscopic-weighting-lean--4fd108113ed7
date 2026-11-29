@@ -1,0 +1,273 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Microscopic Weighting on a Metric Space (Roff–Willerton, Theorems 3.1(3) and 3.8) in Lean 4"
+  description: >-
+    A complete, sorry-free Lean 4 / Mathlib formalization of two results of Emily Roff and Simon
+    Willerton, "The microscopic weighting on a metric space" (arXiv:2607.05349). For a finite
+    metric space X with distance matrix D and similarity matrices Z(t) = (exp(-t d(x, y))), the
+    weighting at scale t is w(t) = Z(t)^{-1} 1, and X admits a microscopic weighting when w(t)
+    converges as t -> 0+. A gauging for D is a vector g with 1^T g = 1 and D g = c 1 for a scalar
+    c, its concentration; D has finite concentration when a gauging exists. The formalization
+    proves Theorem 3.1(3): a microscopic weighting is a gauging for D, so D has finite
+    concentration; and Theorem 3.8 (Corollary 3.8 in version 2 of the paper): if D is invertible,
+    then X admits a microscopic weighting if and only if D has finite concentration, and the
+    microscopic weighting is then the unique gauging for D, equal to con(D) D^{-1} 1. It also
+    proves that all gaugings of a symmetric matrix share one concentration (the remark after
+    Definition 2.3), that Z(t) is invertible for all sufficiently small t > 0 (the identity
+    theorem applied to the analytic function det Z(t), which tends to 1 as t -> infinity), the
+    one-point property lim mu(t) = 1 of Theorem 3.1(1), and that the difference quotient
+    (mu(t) - 1)/t of the magnitude function tends to con(D). The six definitions, kept in the
+    upstream namespace Arxiv.«2607.05349», and the types of the statements of Theorem 3.1(3), of
+    the equivalence in Theorem 3.8, and of the uniqueness of concentration are verbatim those of
+    google-deepmind/formal-conjectures
+    (FormalConjectures/Arxiv/2607.05349/MicroscopicWeighting.lean), where the two theorems are
+    stated without proof. The compared theorems are declared in the namespace
+    MicroscopicWeighting, and the library also proves them under their upstream names. The
+    449-line proof file replaces the paper's differentiation of the weight equation and its
+    power-series (version 1) or perturbation (version 2) analysis by the exact first-order
+    identity Z(t) = 11^T - t A(t), where A(t) is the matrix of difference quotients
+    (1 - exp(-t d(x, y)))/t and A(t) -> D as t -> 0+.
+  authors:
+    - "Eonwoo Yoo (yooeonwoo)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Eonwoo Yoo (yooeonwoo)"
+
+classification:
+  arxiv: ["math.MG", "math.CO"]
+  msc2020: ["51F99", "15A09"]
+
+sources:
+  - title: "The microscopic weighting on a metric space"
+    authors:
+      - "Emily Roff"
+      - "Simon Willerton"
+    id: "arxiv:2607.05349"
+    type: "paper"
+    location: "Theorem 3.1(3), Theorem 3.8 (Corollary 3.8 in version 2) and the remark after Definition 2.3; https://arxiv.org/abs/2607.05349"
+    relationship: "formalizes"
+    note: >-
+      arXiv:2607.05349 [math.MG]; version 1 of 6 July 2026 and version 2 of 4 November 2026.
+      Theorem numbers follow version 1, as does the Formal Conjectures statement file: Theorem
+      3.1 and Definitions 2.3 and 2.4 keep their numbers in version 2, and Theorem 3.8 of
+      version 1 is Corollary 3.8 of version 2, where it is deduced from the stronger Theorem 3.7.
+      Conjecture 3.3 of version 1 (the equivalence without the invertibility hypothesis) was
+      disproved by Kenta Kitamura (Remark 3.3 of version 2) and is not part of this
+      formalization. The statements are those of the paper; the proofs take a different route,
+      described in fidelity.divergences.
+    license: "CC BY 4.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Arxiv/2607.05349/MicroscopicWeighting.lean"
+    relationship: "builds-on"
+    note: >-
+      The six definitions match google-deepmind/formal-conjectures commit
+      f606af160664c5a10952e9a957b100a1cd45bbeb verbatim in namespace, name, universe parameters,
+      type and body. The compared theorems MicroscopicWeighting.concentration_unique,
+      MicroscopicWeighting.hasFiniteConcentration_of_hasMicroscopicWeighting and
+      MicroscopicWeighting.hasMicroscopicWeighting_iff_of_isUnit have the exact types of the
+      upstream declarations of the same names in namespace Arxiv.«2607.05349», and
+      MicroscopicWeighting/Proof.lean also proves those declarations under their upstream names.
+      At that commit the last two carry `sorry` and no formal-proof link upstream, and
+      concentration_unique is proved there by the same short calculation.
+  - id: "https://github.com/KitaKen1/microscopic-weighting-counterexample/blob/eff89793345ad3bc895c08e86872cf91343d2186/lean/MicroscopicWeightingCounterexampleFC.lean"
+    relationship: "other"
+    note: >-
+      Kenta Kitamura's Lean disproof of Conjecture 3.3 of version 1 by a ten-point metric space,
+      a different result about the same notions. Among its auxiliary lemmas, stated for its own
+      definitions on real square matrices, are the eventual invertibility of the similarity
+      matrix (for zero diagonal and positive off-diagonal entries) and the fact that a limit of
+      solutions of the weight equation is a gauging, which is the content of Theorem 3.1(3).
+      That file does not prove the Formal Conjectures declarations formalized here and does not
+      treat Theorem 3.8. This development was written without reference to it and shares no
+      code with it.
+
+status:
+  scope: >-
+    Proves, without sorry, native_decide, or custom axioms, for every nonempty finite metric
+    space (an arbitrary finite type with a metric): Theorem 3.1(3) in the existence form of the
+    Formal Conjectures statement (a microscopic weighting implies finite concentration of the
+    distance matrix), and Theorem 3.8 of version 1 in full (for an invertible distance matrix, a
+    microscopic weighting exists if and only if the concentration is finite, and it is then the
+    unique gauging). Also proves the uniqueness of the concentration of a symmetric matrix, and
+    in the library: that the microscopic weighting itself is a gauging, the formula
+    lim w(t) = con(D) D^{-1} 1, the eventual invertibility of Z(t), Theorem 3.1(1), and Theorem
+    3.1(2)-(3) as a limit of difference quotients of the magnitude function. Not formalized:
+    Conjecture 3.3 of version 1 (false), Theorem 3.7 of version 2 for singular distance
+    matrices, differentiability of the magnitude function as a limit of derivatives, and the
+    material of Sections 4-6 on spaces of negative type.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "MicroscopicWeighting.hasFiniteConcentration_of_hasMicroscopicWeighting"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "MicroscopicWeighting.hasMicroscopicWeighting_iff_of_isUnit"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "MicroscopicWeighting.microscopic_weighting_unique_gauging_of_isUnit"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "MicroscopicWeighting.concentration_unique"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-fable-5-2"]
+      framework: "AI-assisted Lean 4 formalization"
+      tool_setup: >-
+        Single-phase Lean 4 formalization under human direction: Claude Fable 5.2, working as a
+        coding agent with a local Lean 4.35.0-rc2 / Mathlib toolchain, read both arXiv versions
+        of the paper and the Formal Conjectures statement file, wrote the complete 449-line proof
+        file (gaugings of invertible matrices, the first-order expansion of the similarity
+        matrix, analyticity of its determinant and the identity theorem, Theorem 3.1 and Theorem
+        3.8) and the packaging; statement specification, coordination, and audit by Eonwoo Yoo.
+      cost:
+        wall_time: "completed on 2026-11-29"
+        spend_usd: "subscription-based"
+        hardware: "Apple Silicon Mac"
+      prompting_notes: >-
+        The maintainer's coordination workflow supplied the Formal Conjectures statement file,
+        the target Lean statements, and a proof outline (analyticity of det Z(t) with the
+        identity theorem; difference quotients of the similarity matrix converging to the
+        distance matrix; the explicit solution of the weight equation through the inverse of the
+        difference-quotient matrix), and enforced the zero-sorry and standard-axiom constraints.
+  spend_usd: "subscription-based"
+  notes: >-
+    Developed with AI assistance under human direction and verified mechanically by the Lean 4
+    kernel (lake build), leanchecker, a standard-axiom audit, and a local Comparator run. The
+    repository's CI workflow runs the Palomar Comparator preflight.
+
+fidelity:
+  divergences: >-
+    Statements. The six definitions and the types of three of the four compared statements are
+    those of the Formal Conjectures file, verbatim. The only naming difference is that upstream
+    declares the theorems in namespace Arxiv.«2607.05349», whereas Palomar Comparator requires
+    unescaped identifier components in comparator.json theorem_names, so Challenge.lean and
+    Solution.lean declare the compared theorems in namespace MicroscopicWeighting with identical
+    types. The definitions stay in Arxiv.«2607.05349» and are compared in full, since
+    definition_names is empty, and MicroscopicWeighting/Proof.lean also proves the theorems under
+    their upstream names. (1) The weighting w(t) is (similarityMatrix X t)⁻¹ *ᵥ 1
+    with Mathlib's Matrix.inv, which is 0 on singular matrices; the library proves that Z(t) is
+    invertible for all sufficiently small t > 0 (eventually_isUnit_det_similarityMatrix), so the
+    limit as t -> 0+ is that of the paper's w(t). (2) "w(t) converges as t -> 0" is convergence
+    along the filter 𝓝[>] 0 in the product topology on X → ℝ, i.e. componentwise, as in
+    Definition 1.1. (3) Gaugings are defined for every real square matrix, although Definition
+    2.3 states them for symmetric matrices, and "con(M) ≠ ∞" is the existence of a gauging
+    (HasFiniteConcentration); concentration_unique, which makes con(M) well defined, keeps the
+    symmetry hypothesis. (4) "D is invertible" is IsUnit (distanceMatrix X).det. (5) The
+    hypothesis Nonempty X is explicit in Theorem 3.1(3) and in the equivalence of Theorem 3.8:
+    on the empty space the weighting converges trivially while no gauging exists, so both
+    statements fail there. (6) Theorem 3.1(3) is compared in its existence form (a microscopic
+    weighting implies finite concentration); the library proves the paper's sharper wording, that
+    the microscopic weighting is itself a gauging (isGauging_of_tendsto_weighting) whose
+    concentration is the limit of (mu(t) - 1)/t (tendsto_magnitude_slope_concentration). The
+    paper's "mu is differentiable at zero with mu'(0) = con(D)" is proved in this
+    difference-quotient form, not as a limit of derivatives mu'(t). (7) Theorem 3.8 is split in
+    two: the equivalence, and microscopic_weighting_unique_gauging_of_isUnit for the sentence "If
+    so, then the microscopic weighting is the unique gauging for D", which assumes finite
+    concentration and yields a gauging g with concentration c such that every gauging equals g
+    with concentration c and w(t) -> g. It needs no Nonempty hypothesis because finite
+    concentration excludes the empty space. No hypothesis of the paper was strengthened.
+    Proof. The paper proves Theorem 3.1(3) by differentiating the weight equation Z(t) w(t) = 1
+    and passing to the limit in Z'(t) w(t) and w'(t). The Lean proof never differentiates w: with
+    A(t) the matrix of difference quotients (1 - exp(-t d(x, y)))/t one has Z(t) = 11^T - t A(t)
+    exactly, so the weight equation says that A(t) w(t) is the constant vector
+    (1^T w(t) - 1)/t, and A(t) w(t) -> D w. For Theorem 3.8 version 1 expands det Z(t) and the
+    adjugate as power series in t (Lemma 3.7), and version 2 uses a perturbation result for the
+    inverse of 11^T - tD + O(t^2) (Proposition 3.6). The Lean proof instead solves the weight
+    equation exactly, w(t) = (s(t) - t)^{-1} A(t)^{-1} 1 with s(t) = 1^T A(t)^{-1} 1, and uses
+    continuity of the matrix inverse at D. The invertibility of Z(t) for small t > 0, which the
+    paper derives from the analyticity of det Z(t), is proved by the identity theorem together
+    with det Z(t) -> 1 as t -> infinity.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Eonwoo Yoo (statement fidelity audit, packaging, and mechanical verification)"
+  notes: >-
+    Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel
+    checks, leanchecker, a standard-axiom audit, and a local Comparator run (Lean, NanoDa, and
+    con-ron kernels). Agreement of the definitions and statements with the Formal Conjectures
+    file was checked textually and by comparing the fully elaborated declarations. No independent human domain-expert
+    mathematical referee has reviewed the proof.
+
+alignment:
+  namespace: "MicroscopicWeighting"
+  definitions:
+    - source: "similarity matrix Z(t) with entries exp(-t d(x_i, x_j))"
+      lean: "Arxiv.«2607.05349».similarityMatrix"
+      module: "Challenge"
+    - source: "distance matrix D with entries d(x_i, x_j)"
+      lean: "Arxiv.«2607.05349».distanceMatrix"
+      module: "Challenge"
+    - source: "weighting w(t) = Z(t)^{-1} 1 at scale t (Section 1)"
+      lean: "Arxiv.«2607.05349».weighting"
+      module: "Challenge"
+    - source: "X admits a microscopic weighting (Definition 1.1)"
+      lean: "Arxiv.«2607.05349».HasMicroscopicWeighting"
+      module: "Challenge"
+    - source: "gauging for a matrix, with its concentration (Definition 2.3)"
+      lean: "Arxiv.«2607.05349».IsGauging"
+      module: "Challenge"
+    - source: "con(M) is finite (Definition 2.4)"
+      lean: "Arxiv.«2607.05349».HasFiniteConcentration"
+      module: "Challenge"
+  statements:
+    - source: "Roff–Willerton (arXiv:2607.05349), Theorem 3.1(3)"
+      lean: "MicroscopicWeighting.hasFiniteConcentration_of_hasMicroscopicWeighting"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For every nonempty finite metric space X: HasMicroscopicWeighting X implies
+        HasFiniteConcentration (distanceMatrix X). Exact type of
+        Arxiv.«2607.05349».hasFiniteConcentration_of_hasMicroscopicWeighting in the Formal
+        Conjectures file, which the library also proves under that name. Proved unconditionally
+        using only [propext, Quot.sound, Classical.choice].
+    - source: "Roff–Willerton (arXiv:2607.05349), Theorem 3.8 (version 1), first sentence"
+      lean: "MicroscopicWeighting.hasMicroscopicWeighting_iff_of_isUnit"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For every nonempty finite metric space X with IsUnit (distanceMatrix X).det:
+        HasMicroscopicWeighting X if and only if HasFiniteConcentration (distanceMatrix X).
+        Exact type of Arxiv.«2607.05349».hasMicroscopicWeighting_iff_of_isUnit in the Formal
+        Conjectures file, which the library also proves under that name. Both directions are
+        proved unconditionally using only [propext, Quot.sound, Classical.choice].
+    - source: "Roff–Willerton (arXiv:2607.05349), Theorem 3.8 (version 1), second sentence"
+      lean: "MicroscopicWeighting.microscopic_weighting_unique_gauging_of_isUnit"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For every finite metric space X with IsUnit (distanceMatrix X).det and
+        HasFiniteConcentration (distanceMatrix X): there are g and c with
+        IsGauging (distanceMatrix X) g c, such that every gauging g' with concentration c'
+        satisfies g' = g and c' = c, and weighting X tends to g along 𝓝[>] 0. Proved
+        unconditionally using only [propext, Quot.sound, Classical.choice].
+    - source: "Roff–Willerton (arXiv:2607.05349), remark after Definition 2.3"
+      lean: "MicroscopicWeighting.concentration_unique"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        If M is a symmetric real matrix and g, g' are gaugings for M with concentrations c, c',
+        then c = c'. Exact type of Arxiv.«2607.05349».concentration_unique in the Formal
+        Conjectures file, where it is proved as well. Proved unconditionally using only
+        [propext, Quot.sound, Classical.choice].
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and the definitions and
+  theorem statements from Google DeepMind's Formal Conjectures repository (Apache-2.0).

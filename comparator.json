@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MicroscopicWeighting.hasFiniteConcentration_of_hasMicroscopicWeighting",
+    "MicroscopicWeighting.hasMicroscopicWeighting_iff_of_isUnit",
+    "MicroscopicWeighting.microscopic_weighting_unique_gauging_of_isUnit",
+    "MicroscopicWeighting.concentration_unique"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
